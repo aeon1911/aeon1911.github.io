@@ -15,127 +15,142 @@
 
   <section>
     <h2>Resumo</h2>
-    <p>CHICKS: Rev0 é um jogo para Android. O jogo não cria conta própria nem pede e-mail ou
-    senha, não exibe anúncios e não usa analytics, publicidade ou rastreamento. O
-    progresso fica salvo no aparelho; no Android, o jogo usa a conta do Google Play Games, quando
-    disponível, para guardar o save na nuvem (Jogos salvos). As asas cosméticas pagas são compradas
-    pelo Google Play. Usamos esses dados apenas para entregar o jogo, guardar o progresso e
-    registrar as compras. Não vendemos dados.</p>
+    <p>CHICKS: Rev0 é um jogo para Android destinado a maiores de 18 anos. No Android, o jogo
+    cria uma <strong>conta do jogo</strong> com e-mail e senha (Firebase Authentication) para guardar
+    o progresso e o registro das compras na nuvem (Firebase Realtime Database). Na abertura, ele
+    consulta a faixa etária da conta Google Play (Play Age Signals). O jogo mostra anúncios do
+    Google AdMob, com consentimento da UMP quando exigido, e vende itens cosméticos e a retirada de
+    anúncios pelo Google Play. Não usamos analytics próprio nem vendemos dados.</p>
 
     <h3>Dados que tratamos</h3>
     <ul>
-      <li><strong>Progresso no aparelho:</strong> o save do jogo — nível, XP, ouro, minério,
-      mapas e selos concluídos, heroínas e pets desbloqueados, asas e auras, último checkpoint e
-      contador de gravações — em <code>rev0_profile.json</code> e
-      <code>rev0_profile.json.bak</code>, na pasta privada do app.
-      Esses dados não saem do aparelho, exceto pelo save na nuvem descrito abaixo.</li>
-      <li><strong>Save na nuvem (Android, Google Play Games):</strong> quando a conta do Google Play
-      Games está disponível, o jogo envia o mesmo save para o serviço Jogos salvos do Google Play
-      Games, associado à sua conta do Google, e o lê de volta para restaurar o progresso em outro
-      aparelho. O Google processa o identificador da sua conta do Play Games e o arquivo do save.</li>
-      <li><strong>Compras:</strong> o pagamento das asas cosméticas é processado pelo Google Play.
-      Não recebemos nome, endereço, cartão ou outros dados de pagamento. O jogo recebe apenas a
-      confirmação da compra e o identificador do produto (por exemplo, <code>asas_corvo</code>) e
-      guarda no save quais asas foram desbloqueadas. O histórico de compras e os recibos ficam com o
-      Google.</li>
-      <li><strong>Dados técnicos:</strong> não coletamos analytics, relatórios de falha, telemetria
-      nem identificador de publicidade. Eventuais registros técnicos ficam apenas no aparelho e não
-      são enviados por nós.</li>
+      <li><strong>Conta do jogo (Android):</strong> e-mail, senha e UID. O e-mail e a senha são
+      enviados ao Firebase Authentication; a senha é tratada pelo Firebase e não é guardada pelo
+      jogo. O jogo guarda no aparelho o e-mail lembrado, o UID e os tokens de sessão (refresh e
+      ID token). O e-mail é usado para entrar, verificar a conta, redefinir a senha e identificar o
+      save.</li>
+      <li><strong>Save na nuvem:</strong> o progresso do jogo (fase, nível, XP, ouro, minério,
+      heroínas, pets, asas, auras, checkpoints e contador de gravações) e o registro local de quais
+      compras foram entregues, em <code>/rev0_saves/&lt;uid&gt;</code> no Firebase Realtime Database.
+      O save também fica em <code>rev0_profile.json</code> (e <code>.bak</code>) na pasta privada do
+      app.</li>
+      <li><strong>Faixa etária:</strong> na abertura, o Google Play pode devolver a faixa etária da
+      conta (por exemplo, 18+) e o status de compartilhamento ou verificação. O jogo usa esse dado
+      apenas no aparelho, para liberar ou bloquear o acesso; não grava data de nascimento nem envia
+      a faixa etária para o nosso banco. O Google Play trata o sinal conforme as políticas dele.</li>
+      <li><strong>Compras:</strong> o pagamento é processado pelo Google Play. Não recebemos nome,
+      endereço, cartão ou outros dados de pagamento. O jogo recebe a confirmação da compra e o
+      identificador do produto (por exemplo, um id de asa, a retirada de anúncios ou, quando
+      disponível, uma caixa de recompensa) e guarda no save o que foi desbloqueado. O histórico de
+      compras e os recibos ficam com o Google.</li>
+      <li><strong>Anúncios (Google AdMob e UMP):</strong> ao exibir anúncios, o SDK do AdMob pode
+      coletar identificadores do dispositivo, identificador de publicidade quando permitido, endereço
+      IP e localização aproximada, interações com anúncios e informações técnicas do aparelho. A UMP
+      pede o consentimento exigido pela lei antes de iniciar o SDK e oferece a opção de rever a
+      escolha. Sem consentimento para anúncios personalizados, eles não são personalizados. Veja
+      <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>.</li>
+      <li><strong>Outros dados técnicos:</strong> não usamos analytics, relatórios de falhas ou
+      telemetria próprios. Eventuais registros técnicos ficam no aparelho e não são enviados por nós.</li>
     </ul>
 
     <h3>Para que e com qual base legal</h3>
-    <p>Usamos os dados para executar o uso do jogo (salvar e restaurar o progresso, sincronizar o
-    save na nuvem quando a conta do Play Games está conectada e entregar as compras), para prevenir
-    fraude e duplicidade de compras (legítimo interesse) e para cumprir obrigações legais. Não
-    usamos seus dados para publicidade nem para vender a terceiros. Quando a lei exigir
-    consentimento, ele será pedido separadamente.</p>
+    <p>Usamos os dados para executar o jogo e o contrato de uso (conta, save na nuvem, restauração de
+    progresso, entrega das compras e retirada de anúncios), para prevenir fraude e duplicidade de
+    compras (legítimo interesse), para cumprir obrigações legais e, quando você autoriza, para
+    anúncios. A faixa etária é usada para adequar o conteúdo à idade e cumprir o ECA Digital. Não
+    usamos seus dados para vender a terceiros.</p>
 
     <h3>Compartilhamento e transferência internacional</h3>
-    <p>O jogo usa serviços do Google: Google Play (compras), Google Play Games Services e Jogos
-    salvos (conta e save na nuvem). O Google trata esses dados conforme as políticas dele e pode
-    armazená-los fora do Brasil. Veja
+    <p>O jogo usa serviços do Google: Firebase Authentication e Realtime Database (conta e save),
+    Google Play (compras e faixa etária) e Google AdMob/UMP (anúncios). Esses dados podem ser
+    armazenados e processados fora do Brasil, conforme as políticas do Google. Veja
     <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> e
-    <a href="https://policies.google.com/terms">policies.google.com/terms</a>. Não vendemos dados.
-    Também podemos divulgar dados se exigido por lei ou para proteger direitos.</p>
+    <a href="https://policies.google.com/terms">policies.google.com/terms</a>. Podemos divulgar
+    dados se exigido por lei ou para proteger direitos.</p>
 
     <h3>Retenção e exclusão</h3>
-    <p>O save no aparelho fica guardado até você apagar os dados do app ou desinstalá-lo. O save na
-    nuvem fica na sua conta do Google Play Games até ser apagado por você no app Google Play Games
-    ou nas configurações da sua Conta do Google (Dados e privacidade → Jogos salvos / Play Games). Se
-    você apagar só o save local, a nuvem pode restaurá-lo. Os registros de compras permanecem com o
-    Google Play, conforme as políticas dele. O jogo guarda apenas quais asas foram desbloqueadas
-    enquanto o save existir.</p>
+    <p>O save local fica até você apagar os dados do app ou desinstalá-lo. A conta e o save na nuvem
+    ficam enquanto a conta existir. Você pode excluir a conta dentro do jogo: <strong>Menu → Conta do
+    jogo → Excluir conta do jogo</strong>. Isso apaga o usuário no Firebase Authentication, o save em
+    <code>/rev0_saves/&lt;uid&gt;</code>, o save local e a sessão do aparelho e fecha o jogo. Também é
+    possível pedir a exclusão pela página
+    <a href="exclusao-de-conta.html">Exclusão de conta e dados</a>. Compras e recibos permanecem com o
+    Google Play; excluir a conta não reembolsa compras. A retirada de anúncios e outros direitos
+    ligados à conta deixam de existir com ela.</p>
 
     <h3>Segurança</h3>
     <p>O tráfego com os serviços do Google usa HTTPS/TLS. O save local fica no armazenamento privado
-    do app, e a sincronização na nuvem exige a conta do Google Play Games. O acesso administrativo
-    ao projeto Google Play é restrito ao desenvolvedor. Nenhum sistema é 100% infalível; se você
-    suspeitar de acesso indevido, fale com o suporte.</p>
+    do app. A conta usa senha tratada pelo Firebase e sessão com tokens; a senha nunca é escrita no
+    save do jogo. O acesso administrativo ao projeto Firebase é restrito ao desenvolvedor. Nenhum
+    sistema é 100% infalível; se você suspeitar de acesso indevido, fale com o suporte.</p>
 
     <h3>Seus direitos (LGPD/GDPR)</h3>
     <p>Você pode pedir acesso, correção, portabilidade, informação sobre compartilhamento e exclusão
-    dos seus dados, além de revogar consentimento quando aplicável. Como o jogo não tem cadastro
-    próprio, a maior parte dos dados fica no seu aparelho e na sua conta do Google: você pode
-    apagá-los diretamente no app, no Google Play Games ou na sua Conta do Google. Para outros
-    pedidos, abra uma issue em <a href="https://github.com/aeon1911/CHICKS-Rev0/issues">GitHub</a>
-    (não publique dados pessoais sensíveis na issue); respondemos em até 30 dias. Você também pode
-    reclamar à autoridade de proteção de dados do seu país (no Brasil, a ANPD).</p>
+    dos seus dados, além de revogar o consentimento de anúncios pela UMP ou nas configurações do
+    aparelho. Você pode excluir a conta dentro do jogo ou pela página de exclusão. Para outros
+    pedidos, fale com <a href="mailto:renanol.design@gmail.com">renanol.design@gmail.com</a> ou abra
+    uma issue em <a href="https://github.com/aeon1911/CHICKS-Rev0/issues">GitHub</a> (não publique
+    dados pessoais sensíveis na issue). Respondemos em até 30 dias. Você também pode reclamar à
+    autoridade de proteção de dados do seu país (no Brasil, a ANPD).</p>
 
     <h3>Idade</h3>
-    <p>O jogo não é direcionado a crianças e não coletamos intencionalmente dados de menores. Se
-    acreditarmos que uma conta pertence a um menor, ou que recebemos dados de um menor, eles poderão
-    ser apagados.</p>
+    <p>O jogo é destinado a maiores de 18 anos e usa a faixa etária da Google Play na abertura. Não
+    coletamos intencionalmente dados de crianças e adolescentes. Se acreditarmos que uma conta
+    pertence a um menor, ela poderá ser apagada.</p>
 
     <h3>Alterações e contato</h3>
     <p>Podemos atualizar esta política; a data no topo indica a versão vigente. Veja também os
-    <a href="termos.html">Termos de Serviço</a>. Dúvidas ou pedidos:
-    <a href="https://github.com/aeon1911/CHICKS-Rev0/issues">github.com/aeon1911/CHICKS-Rev0/issues</a>.</p>
+    <a href="termos.html">Termos de Serviço</a> e a <a href="exclusao-de-conta.html">Exclusão de
+    conta</a>. Dúvidas ou pedidos: <a href="mailto:renanol.design@gmail.com">renanol.design@gmail.com</a>.</p>
   </section>
 
   <section id="en" lang="en">
     <h2>Privacy policy</h2>
     <p class="sub">CHICKS: Rev0 · AeonBR · updated December 21, 2026</p>
-    <p><strong>Summary.</strong> CHICKS: Rev0 is an Android game. It does not create its own account,
-    does not ask for an e-mail or password, shows no ads and uses no analytics, advertising or
-    tracking. Progress is stored on the device; on Android the game uses your Google Play Games
-    account, when available, to keep a cloud save (Saved Games). Paid cosmetic wings are purchased
-    through Google Play. We use this data only to deliver the game, keep progress and record
-    purchases. We do not sell data.</p>
-    <p><strong>Data.</strong> On-device progress (level, XP, gold, ore, cleared maps and seals,
-    unlocked heroines and pets, wings and auras, last checkpoint and save counter) in
-    <code>rev0_profile.json</code> and its backup in the app's private folder; the same save sent to
-    Google Play Games Saved Games and associated with your Google Play Games account; purchase
-    confirmation and product ID from Google Play (never card or billing details); which wings were
-    unlocked is recorded in the save. No
-    analytics, crash reports, telemetry or advertising identifier; any technical logs stay on the
-    device.</p>
-    <p><strong>Purposes and legal bases.</strong> Use of the game (save/restore progress, cloud
-    sync when Play Games is connected, purchase delivery); fraud and duplicate-purchase prevention
-    (legitimate interest); legal obligations. No advertising, sale or marketing use. Consent is
-    requested where required by law.</p>
-    <p><strong>Sharing and international transfer.</strong> Google services only: Google Play
-    (purchases), Google Play Games Services and Saved Games (account and cloud save), under Google's
-    policies; data may be stored outside Brazil. See
-    <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. We may disclose
-    data when required by law or to protect rights.</p>
-    <p><strong>Retention and deletion.</strong> The on-device save is kept until you clear the app's
-    data or uninstall it. The cloud save stays in your Google Play Games account until you delete it
-    in the Google Play Games app or in your Google Account settings (Data &amp; privacy → Saved Games
-    / Play Games). Deleting only the local save may allow the cloud save to restore it. Purchase
-    records remain with Google Play. You can also delete data directly in the app, Google Play Games
-    or your Google Account.</p>
-    <p><strong>Security.</strong> HTTPS/TLS for Google services; the local save is in the app's
-    private storage; cloud sync requires the Google Play Games account; administrative access is
-    restricted to the developer. No system is completely secure.</p>
+    <p><strong>Summary.</strong> CHICKS: Rev0 is an Android game for adults 18+. On Android the game
+    creates a <strong>game account</strong> with e-mail and password (Firebase Authentication) to keep
+    progress and the purchase record in the cloud (Firebase Realtime Database). On launch it reads the
+    age range of the Google Play account (Play Age Signals). The game shows Google AdMob ads, with UMP
+    consent where required, and sells cosmetic items and ad removal through Google Play. We use no
+    proprietary analytics and do not sell data.</p>
+    <p><strong>Data.</strong> E-mail, password and UID for the account (the password is handled by
+    Firebase and is not stored by the game; the device keeps the remembered e-mail, UID and session
+    tokens); the cloud save (stage, level, XP, gold, ore, heroines, pets, wings, auras, checkpoints
+    and save counter) plus the record of delivered purchases under
+    <code>/rev0_saves/&lt;uid&gt;</code> in Firebase Realtime Database, and the local save files; the
+    age range/status from the Play Age Signals API, used only on the device to allow or deny access
+    and not stored in our database; purchase confirmation and product ID from Google Play (never card
+    or billing details); and, when ads are shown, device identifiers and advertising ID where
+    permitted, IP address and approximate location, ad interactions and technical device information
+    processed by Google AdMob/UMP. No proprietary analytics, crash reports or telemetry.</p>
+    <p><strong>Purposes and legal bases.</strong> Contract performance (account, cloud save, purchase
+    delivery, ad removal and age-appropriate access), fraud and duplicate-purchase prevention
+    (legitimate interest), legal obligations and ads with consent where required. We do not sell data.</p>
+    <p><strong>Sharing and international transfer.</strong> Google services only: Firebase
+    Authentication/Realtime Database, Google Play and Google AdMob/UMP, under Google's policies; data
+    may be processed outside Brazil. See
+    <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. We may disclose data
+    when required by law or to protect rights.</p>
+    <p><strong>Retention and deletion.</strong> The local save stays until you clear app data or
+    uninstall. The account and cloud save stay while the account exists. You can delete the account in
+    the game: <strong>Menu → Conta do jogo → Excluir conta do jogo</strong>. This deletes the Firebase
+    Authentication user, the cloud save at <code>/rev0_saves/&lt;uid&gt;</code>, the local save and the
+    device session, then closes the game. You can also use the
+    <a href="exclusao-de-conta.html">Account and data deletion</a> page. Google Play purchases and
+    receipts remain with Google; deleting the account does not refund purchases.</p>
+    <p><strong>Security.</strong> HTTPS/TLS to Google services; local save in the app's private
+    storage; account passwords are handled by Firebase and never written to the game save;
+    administrative access is restricted to the developer. No system is completely secure.</p>
     <p><strong>Your rights.</strong> Access, correction, portability, information about sharing,
-    deletion and withdrawal of consent where applicable. For other requests, open an issue at
+    deletion and withdrawal of ad consent (through UMP or device settings). Contact
+    <a href="mailto:renanol.design@gmail.com">renanol.design@gmail.com</a> or open an issue at
     <a href="https://github.com/aeon1911/CHICKS-Rev0/issues">github.com/aeon1911/CHICKS-Rev0/issues</a>
-    (do not post sensitive personal data in an issue); we reply within 30 days. You may also contact
-    your local data protection authority.</p>
-    <p><strong>Age and contact.</strong> Not directed at children; we do not knowingly collect data
-    from minors. Changes are dated at the top. See also the
-    <a href="termos.html#en">Terms of Service</a>. Contact:
-    <a href="https://github.com/aeon1911/CHICKS-Rev0/issues">GitHub issues</a>.</p>
+    (do not post sensitive personal data); we reply within 30 days. You may contact your local data
+    protection authority.</p>
+    <p><strong>Age and contact.</strong> For adults 18+; the age range from Google Play is used on
+    launch. We do not knowingly collect data from children or adolescents. Changes are dated at the
+    top. See also the <a href="termos.html#en">Terms of Service</a> and the
+    <a href="exclusao-de-conta.html#en">Account and data deletion</a> page.</p>
   </section>
 </main>
 </body>
