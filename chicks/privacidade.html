@@ -11,69 +11,121 @@
 <main>
   <p><a href="../">← AeonBR</a></p>
   <h1 style="font-size:28px;letter-spacing:2px">Política de privacidade</h1>
-  <p class="sub">CHICKS · AeonBR · atualizada em 18 de dezembro de 2026</p>
+  <p class="sub">CHICKS · AeonBR · atualizada em 21 de dezembro de 2026</p>
 
   <section>
     <h2>Resumo</h2>
-    <p>CHICKS é um jogo offline. Não coletamos, não vendemos e não compartilhamos dados pessoais.
-    Não há cadastro próprio, anúncios, analytics nem rastreamento. Não temos servidor que receba
-    dados seus.</p>
+    <p>CHICKS é um jogo para maiores de 18 anos. No Android, para jogar é obrigatório criar uma
+    conta do jogo (e-mail e senha) e manter o save na nuvem. Usamos esses dados apenas para
+    entregar a conta, guardar o progresso, registrar compras e prevenir fraude. Não vendemos
+    dados, não exibimos anúncios e não usamos analytics ou rastreamento publicitário.</p>
 
-    <h3>Dados salvos no aparelho</h3>
-    <p>O jogo grava o progresso (heroínas, itens, gemas, configurações) e um identificador
-    aleatório da instalação num arquivo local. Esses dados ficam no aparelho e são apagados
-    ao desinstalar o jogo ou limpar os dados do app.</p>
+    <h3>Dados que tratamos</h3>
+    <ul>
+      <li><strong>Conta:</strong> e-mail, identificador da conta (UID) e senha. A senha é processada
+      pelo Firebase Authentication (Google) e não é armazenada em texto pelo jogo nem por nós.</li>
+      <li><strong>Progresso:</strong> save do jogo — estágio, heroínas, itens, gemas, ouro, nome de
+      invocador, verificação de idade (faixa/18+), configurações e registros de entrega de compras
+      (IDs de pedido/produto, sem dados de cartão). Fica no aparelho e, na conta do jogo, no
+      Firebase Realtime Database.</li>
+      <li><strong>Compras:</strong> o pagamento é processado pelo Google Play (ou App Store). Não
+      recebemos nome, cartão ou outros dados de pagamento; guardamos apenas os IDs de pedido e
+      produto necessários para entregar o item, não duplicar a entrega e atender obrigações legais.</li>
+      <li><strong>Instalação e suporte:</strong> identificador aleatório da instalação, versão do app,
+      aparelho e mensagens de erro técnicas. O diagnóstico só é enviado se você tocar em “Copiar
+      diagnóstico” e decidir compartilhá-lo.</li>
+      <li><strong>Idade:</strong> informação de verificação de idade (18+) e o resultado do sinal de
+      idade da loja/Android (Play Age Signals), quando disponível, para bloquear conteúdo restrito
+      a menores.</li>
+    </ul>
 
-    <h3>Save na nuvem (opcional)</h3>
-    <p>Se você vincular o jogo, uma cópia do progresso é guardada na sua própria conta do
-    Google Play Games (Android) ou do iCloud (iPhone). Esse serviço é do Google ou da Apple,
-    conforme as políticas deles. Nós não temos acesso a essa cópia.</p>
+    <h3>Para que e com qual base legal</h3>
+    <p>Usamos os dados para executar o contrato de uso do jogo (criar a conta, autenticar, salvar e
+    restaurar o progresso, entregar compras), para prevenir fraude e abuso (legítimo interesse) e
+    para cumprir obrigações legais. Não usamos seus dados para publicidade nem para vender a
+    terceiros. Quando a lei exigir consentimento, ele será pedido separadamente.</p>
 
-    <h3>Compras no app</h3>
-    <p>Pacotes de gemas são vendidos pelo Google Play ou pela App Store. O pagamento é
-    processado por eles: não recebemos nome, cartão nem outros dados de pagamento. O jogo
-    guarda no aparelho só o registro do pedido, para não entregar a mesma compra duas vezes.</p>
+    <h3>Compartilhamento e transferência internacional</h3>
+    <p>O jogo usa serviços do Google (Firebase Authentication e Realtime Database, no projeto
+    Firebase “chicks-518123”, região us-central1, Estados Unidos) para conta, verificação de
+    e-mail, redefinição de senha e save na nuvem. O Google trata esses dados conforme as políticas
+    dele e pode armazená-los fora do Brasil. No iPhone, o save opcional usa o iCloud (Apple).
+    Também podemos divulgar dados se exigido por lei ou para proteger direitos.</p>
 
-    <h3>Atualizações</h3>
-    <p>O jogo pergunta à loja (Google Play ou App Store) se existe uma versão nova. Nenhum
-    dado seu é enviado nessa consulta além do que a própria loja já recebe.</p>
+    <h3>Retenção e exclusão</h3>
+    <p>Mantemos os dados da conta enquanto ela existir. Você pode excluir a conta e o save
+    diretamente no jogo: <strong>Configurações → Conta → Excluir conta do jogo</strong>. A exclusão
+    apaga o usuário no Firebase Authentication, o save na nuvem e o progresso local do aparelho.
+    Os IDs de pedidos já entregues podem ser mantidos pelo prazo necessário à prevenção de
+    fraude/duplicidade e ao cumprimento de obrigações legais. O histórico de compras e recibos
+    permanece com o Google Play/App Store, conforme as políticas deles. Também é possível pedir a
+    exclusão sem o app em <a href="exclusao-de-conta.html">aeon1911.github.io/chicks/exclusao-de-conta.html</a>.</p>
 
-    <h3>Permissões</h3>
-    <p>O app declara acesso à internet e ao estado da rede (para compras, save na nuvem e
-    download dos dados do jogo pela loja) e a permissão de cobrança do Google Play.</p>
+    <h3>Segurança</h3>
+    <p>O tráfego usa HTTPS/TLS. A senha é processada pelo Firebase Authentication; o jogo não a
+    guarda em texto. A sessão fica em armazenamento privado do app (refresh token) e pode ser
+    encerrada ao sair da conta. O save na nuvem usa regras que permitem que cada conta leia e
+    grave apenas o próprio nó (`auth.uid`). O acesso administrativo ao projeto Firebase é restrito
+    ao desenvolvedor. Nenhum sistema é 100% infalível; se você suspeitar de acesso indevido, troque
+    a senha em “Esqueci a senha” e fale com o suporte.</p>
+
+    <h3>Seus direitos (LGPD/GDPR)</h3>
+    <p>Você pode pedir acesso, correção, portabilidade, informação sobre compartilhamento e
+    exclusão dos seus dados, além de revogar consentimento quando aplicável. Use a exclusão no
+    app ou escreva para o e-mail de suporte; respondemos em até 30 dias após confirmar a
+    titularidade da conta. Você também pode reclamar à autoridade de proteção de dados do seu país
+    (no Brasil, a ANPD).</p>
 
     <h3>Idade</h3>
-    <p>CHICKS é destinado a maiores de 18 anos. Não é direcionado a crianças e não coleta
-    dados delas.</p>
+    <p>CHICKS é destinado a maiores de 18 anos. Não é direcionado a crianças e não coletamos
+    intencionalmente dados de menores. Se acreditarmos que uma conta pertence a um menor, ela
+    poderá ser bloqueada ou excluída.</p>
 
-    <h3>Seus direitos e contato</h3>
-    <p>Como não guardamos dados seus, não há o que consultar ou apagar do nosso lado. Para
-    apagar o progresso, desinstale o jogo e, se usou a nuvem, apague o save nas configurações
-    do Google Play Games ou do iCloud. Dúvidas: pelo e-mail de suporte na página do CHICKS na loja.</p>
+    <h3>Alterações e contato</h3>
+    <p>Podemos atualizar esta política; a data no topo indica a versão vigente. Dúvidas ou pedidos:
+    <a href="mailto:renanol.design@gmail.com">renanol.design@gmail.com</a>.</p>
   </section>
 
   <section id="en" lang="en">
     <h2>Privacy policy</h2>
-    <p class="sub">CHICKS · AeonBR · updated December 18, 2026</p>
-    <p><strong>Summary.</strong> CHICKS is an offline game. We do not collect, sell or share personal
-    data. There is no account of ours, no ads, no analytics and no tracking, and we run no server
-    that receives your data.</p>
-    <p><strong>On the device.</strong> Game progress, settings and a random install ID are stored in a
-    local file, removed when you uninstall the game or clear its data.</p>
-    <p><strong>Cloud save (optional).</strong> If you link the game, a copy of your progress is stored in
-    your own Google Play Games (Android) or iCloud (iPhone) account, under Google's or Apple's
-    policies. We have no access to it.</p>
-    <p><strong>Purchases.</strong> Gem packs are sold through Google Play or the App Store, which process
-    the payment. We never receive payment data. The game keeps only an order record on the device
-    to avoid delivering the same purchase twice.</p>
-    <p><strong>Updates.</strong> The game asks the store whether a newer version exists; no data of yours
-    is sent beyond what the store already receives.</p>
-    <p><strong>Permissions.</strong> Internet and network state (purchases, cloud save, game data download
-    from the store) and Google Play billing.</p>
-    <p><strong>Age.</strong> CHICKS is intended for adults (18+). It is not directed at children and
-    collects no data from them.</p>
-    <p><strong>Contact.</strong> Since we keep no data about you, there is nothing to access or delete on
-    our side. Questions: use the support e-mail on the CHICKS store page.</p>
+    <p class="sub">CHICKS · AeonBR · updated December 21, 2026</p>
+    <p><strong>Summary.</strong> CHICKS is for adults (18+). On Android, playing requires a game account
+    (e-mail and password) and cloud save. We use this data only to provide the account, store
+    progress, record purchases and prevent fraud. We do not sell data, show ads or use analytics or
+    advertising tracking.</p>
+    <p><strong>Data.</strong> Account e-mail, UID and password (processed by Firebase Authentication;
+    the game does not store the password in plain text); game save (progress, heroines, items, gems,
+    gold, summoner name, age-verification status, settings and purchase-delivery order/product IDs,
+    never card data); device install ID, app version and technical diagnostics if you choose to copy
+    and share them; age-signal result where available.</p>
+    <p><strong>Purposes and legal bases.</strong> Performance of the game contract (account,
+    authentication, cloud save/restore, purchase delivery); fraud prevention (legitimate interest);
+    legal obligations. No advertising, sale or sharing for marketing. Consent is requested where
+    required by law.</p>
+    <p><strong>Sharing and international transfer.</strong> Account, e-mail verification, password
+    reset and cloud save use Google Firebase Authentication and Realtime Database (project
+    “chicks-518123”, us-central1, United States), under Google's policies; data may be stored outside
+    Brazil. On iPhone the optional save uses iCloud (Apple). We may disclose data when required by
+    law or to protect rights.</p>
+    <p><strong>Retention and deletion.</strong> Account data is kept while the account exists. You
+    can delete the account and cloud save in the game: <strong>Settings → Account → Delete game
+    account</strong>. Deletion removes the Firebase Authentication user, the cloud save and local
+    progress. Order IDs already delivered may be kept as long as necessary for fraud/duplicate
+    prevention and legal obligations; purchase history and receipts remain with Google Play/App Store.
+    You can also request deletion without the app at
+    <a href="exclusao-de-conta.html">aeon1911.github.io/chicks/exclusao-de-conta.html</a>.</p>
+    <p><strong>Security.</strong> HTTPS/TLS; password processed by Firebase Authentication and not
+    stored in plain text by the game; session refresh token kept in app-private storage; cloud save
+    rules restrict each account to its own node (`auth.uid`); project administration is restricted to
+    the developer. No system is completely secure; if you suspect unauthorized access, reset your
+    password and contact support.</p>
+    <p><strong>Your rights.</strong> Access, correction, portability, information about sharing and
+    deletion, and withdrawal of consent where applicable. Use in-app deletion or e-mail support; we
+    reply within 30 days after confirming account ownership. You may also contact your local data
+    protection authority.</p>
+    <p><strong>Age and contact.</strong> Not directed at children; we do not knowingly collect data
+    from minors. Changes are dated at the top. Contact:
+    <a href="mailto:renanol.design@gmail.com">renanol.design@gmail.com</a>.</p>
   </section>
 </main>
 </body>
