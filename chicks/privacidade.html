@@ -37,6 +37,12 @@
       <li><strong>O que os outros jogadores não veem:</strong> o seu e-mail nunca é enviado a eles. Junto
       do ranking e do Coliseu vai o identificador interno da conta (UID), que o jogo não mostra na
       tela. Se não quiser ser reconhecido, escolha um nome de invocador que não identifique você.</li>
+      <li><strong>Foto do jogador (opcional):</strong> a foto que você escolhe fica só no aparelho, a
+      menos que você toque em “Mostrar a todos”. Nesse caso ela é enviada ao nosso servidor, analisada
+      por um filtro automático e, se aprovada, fica visível para os outros jogadores que abrirem o seu
+      time no ranking. Os metadados da imagem (como local e aparelho) são removidos.</li>
+      <li><strong>Denúncias:</strong> quando você denuncia a foto de alguém, guardamos o motivo, a data e o
+      identificador da sua conta. O jogador denunciado não fica sabendo quem denunciou.</li>
       <li><strong>Compras:</strong> o pagamento é processado pelo Google Play (ou App Store). Não
       recebemos nome, cartão ou outros dados de pagamento; guardamos apenas os IDs de pedido e
       produto necessários para entregar o item, não duplicar a entrega e atender obrigações legais.</li>
@@ -52,12 +58,23 @@
     <p>Usamos os dados para executar o contrato de uso do jogo (criar a conta, autenticar, salvar e
     restaurar o progresso, entregar compras, manter o ranking e, se você entrar nele, o Coliseu), para prevenir fraude e abuso (legítimo interesse) e
     para cumprir obrigações legais. Não usamos seus dados para publicidade nem para vender a
-    terceiros. Quando a lei exigir consentimento, ele será pedido separadamente.</p>
+    terceiros. Quando a lei exigir consentimento, ele será pedido separadamente. A foto só é enviada
+    e mostrada com o seu consentimento, que você pode retirar a qualquer momento.</p>
+
+    <h3>Análise automática das fotos</h3>
+    <p>Antes de aparecer para outros jogadores, a foto passa por sistemas automáticos do Google
+    (Cloud Vision e Gemini, no Vertex AI) que procuram nudez, nazismo, racismo, violência extrema e
+    pessoas com menos de 18 anos. O jogo mostra o motivo se a foto for recusada. Fotos recusadas não são
+    guardadas, com uma exceção: se houver suspeita de abuso sexual infantil, a lei brasileira
+    nos obriga a preservar a imagem e os dados da conta (e-mail, identificador, endereço IP e
+    horário) e a comunicar às autoridades. Se achar que a análise errou, escreva para o suporte e uma
+    pessoa vai rever a decisão.</p>
 
     <h3>Compartilhamento e transferência internacional</h3>
-    <p>O jogo usa serviços do Google (Firebase Authentication e Realtime Database, no projeto
-    Firebase “chicks-518123”, região us-central1, Estados Unidos) para conta, verificação de
-    e-mail, redefinição de senha, save na nuvem, ranking e Coliseu. O Google trata esses dados conforme as políticas
+    <p>O jogo usa serviços do Google (Firebase Authentication, Realtime Database e Cloud Functions, no
+    projeto Firebase “chicks-518123”, região us-central1, Estados Unidos; Cloud Vision e Vertex AI) para
+    conta, verificação de e-mail, redefinição de senha, save na nuvem, ranking, Coliseu e análise e
+    armazenamento das fotos. O Google trata esses dados conforme as políticas
     dele e pode armazená-los fora do Brasil. No iPhone, o save opcional usa o iCloud (Apple).
     Também podemos divulgar dados se exigido por lei ou para proteger direitos.</p>
 
@@ -65,9 +82,12 @@
     <p>Mantemos os dados da conta enquanto ela existir. Você pode excluir a conta e o save
     diretamente no jogo: <strong>Configurações → Conta → Excluir conta do jogo</strong>. A exclusão
     apaga o usuário no Firebase Authentication, o save na nuvem, o nome e a posição no ranking, a
-    participação no Coliseu e o progresso local do aparelho. Para sair só do Coliseu, abra-o, toque em
+    participação no Coliseu, a foto e o progresso local do aparelho. Para sair só do Coliseu, abra-o, toque em
     <strong>?</strong> e em <strong>Sair do Coliseu</strong>: a sua equipe, o seu baralho e os seus pontos são
     apagados do servidor. Se você estiver sem internet, o jogo tenta de novo depois, até conseguir.
+    Para tirar só a foto, toque nela no topo da tela e escolha
+    <strong>Deixar só neste aparelho</strong> ou <strong>Remover</strong>. Uma foto retirada por denúncias pode
+    ser mantida, fora do alcance dos jogadores, até a revisão ou até você removê-la.
     Os IDs de pedidos já entregues podem ser mantidos pelo prazo necessário à prevenção de
     fraude/duplicidade e ao cumprimento de obrigações legais. O histórico de compras e recibos
     permanece com o Google Play/App Store, conforme as políticas deles. Também é possível pedir a
@@ -113,27 +133,39 @@
     equipment), visible to anyone with a game account; Coliseum (optional, Android), only if you enter it:
     summoner name, power, team, Arcana Duel deck and weekly points, shown to other players in the opponent
     list and on the leaderboard; they may fight your team and deck while you are away (the game tells you this
-    before you enter); device install ID, app version and technical diagnostics if you choose to copy
+    before you enter); player photo, optional: it stays on your device unless you tap “Show to everyone”, in
+    which case it is uploaded, checked by an automatic filter and, if approved, visible to players who open
+    your team in the ranking (image metadata is removed); reports you make about photos (reason, date and
+    your account ID, not disclosed to the reported player); device install ID, app version and technical diagnostics if you choose to copy
     and share them; age-signal result where available.</p>
     <p><strong>What other players cannot see.</strong> Your e-mail is never sent to them. The internal
     account ID (UID) is sent along with ranking and Coliseum data, but the game does not show it. If you
     prefer not to be recognized, choose a summoner name that does not identify you.</p>
+    <p><strong>Automatic photo review.</strong> Before other players can see it, a photo is checked by Google
+    systems (Cloud Vision and Gemini on Vertex AI) for nudity, Nazism, racism, extreme violence and people
+    under 18. The game shows the reason when a photo is rejected. Rejected photos are not stored, with one
+    exception: if child sexual abuse is suspected, Brazilian law requires us to preserve the image and
+    account data (e-mail, account ID, IP address and time) and report it to the authorities. If you think
+    the review was wrong, contact support and a person will look at it. Uploading is based on your consent,
+    which you can withdraw at any time.</p>
     <p><strong>Purposes and legal bases.</strong> Performance of the game contract (account,
     authentication, cloud save/restore, purchase delivery, the ranking and, if you enter it, the
     Coliseum); fraud prevention (legitimate interest);
     legal obligations. No advertising, sale or sharing for marketing. Consent is requested where
     required by law.</p>
     <p><strong>Sharing and international transfer.</strong> Account, e-mail verification, password
-    reset, cloud save, ranking and Coliseum use Google Firebase Authentication and Realtime Database (project
-    “chicks-518123”, us-central1, United States), under Google's policies; data may be stored outside
+    reset, cloud save, ranking, Coliseum and photos use Google Firebase Authentication, Realtime Database and Cloud
+    Functions (project “chicks-518123”, us-central1, United States), Cloud Vision and Vertex AI, under Google's policies; data may be stored outside
     Brazil. On iPhone the optional save uses iCloud (Apple). We may disclose data when required by
     law or to protect rights.</p>
     <p><strong>Retention and deletion.</strong> Account data is kept while the account exists. You
     can delete the account and cloud save in the game: <strong>Settings → Account → Delete game
     account</strong>. Deletion removes the Firebase Authentication user, the cloud save, the ranking name and
-    entry, the Coliseum entry and local progress. To leave only the Coliseum, open it, tap <strong>?</strong>
+    entry, the Coliseum entry, the photo and local progress. To leave only the Coliseum, open it, tap <strong>?</strong>
     and then <strong>Leave the Coliseum</strong>: your team, deck and points are deleted from the server. If you are
-    offline, the game keeps trying later until it succeeds. Order IDs already delivered may be kept as long as necessary for fraud/duplicate
+    offline, the game keeps trying later until it succeeds. To remove only the photo, tap it at the top of the screen and choose
+    <strong>Keep only on this device</strong> or <strong>Remove</strong>. A photo taken down after reports may be kept,
+    out of players' reach, until it is reviewed or you remove it. Order IDs already delivered may be kept as long as necessary for fraud/duplicate
     prevention and legal obligations; purchase history and receipts remain with Google Play/App Store.
     You can also request deletion without the app at
     <a href="exclusao-de-conta.html">aeon1911.github.io/chicks/exclusao-de-conta.html</a>.</p>
