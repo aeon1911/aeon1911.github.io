@@ -49,6 +49,11 @@
       <li><strong>Instalação e suporte:</strong> identificador aleatório da instalação, versão do app,
       aparelho e mensagens de erro técnicas. O diagnóstico só é enviado se você tocar em “Copiar
       diagnóstico” e decidir compartilhá-lo.</li>
+      <li><strong>Verificação do app (Android):</strong> o jogo pede ao Google (Play Integrity e Firebase
+      App Check) um comprovante de que é a versão original instalada pela Play Store. Para emitir esse
+      comprovante, o Google processa informações técnicas do app e do aparelho e a licença do jogo na conta
+      do Google Play. O jogo recebe só o comprovante, que vai junto nos pedidos ao nosso servidor para
+      prevenir fraude e abuso.</li>
       <li><strong>Idade:</strong> informação de verificação de idade (18+) e o resultado do sinal de
       idade da loja/Android (Play Age Signals), quando disponível, para bloquear conteúdo restrito
       a menores.</li>
@@ -72,9 +77,9 @@
 
     <h3>Compartilhamento e transferência internacional</h3>
     <p>O jogo usa serviços do Google (Firebase Authentication, Realtime Database e Cloud Functions, no
-    projeto Firebase “chicks-518123”, região us-central1, Estados Unidos; Cloud Vision e Vertex AI) para
-    conta, verificação de e-mail, redefinição de senha, save na nuvem, ranking, Coliseu e análise e
-    armazenamento das fotos. O Google trata esses dados conforme as políticas
+    projeto Firebase “chicks-518123”, região us-central1, Estados Unidos; Cloud Vision e Vertex AI; Play Integrity e App Check) para
+    conta, verificação de e-mail, redefinição de senha, save na nuvem, ranking, Coliseu, análise e
+    armazenamento das fotos e verificação do app. O Google trata esses dados conforme as políticas
     dele e pode armazená-los fora do Brasil. No iPhone, o save opcional usa o iCloud (Apple).
     Também podemos divulgar dados se exigido por lei ou para proteger direitos.</p>
 
@@ -137,7 +142,11 @@
     which case it is uploaded, checked by an automatic filter and, if approved, visible to players who open
     your team in the ranking (image metadata is removed); reports you make about photos (reason, date and
     your account ID, not disclosed to the reported player); device install ID, app version and technical diagnostics if you choose to copy
-    and share them; age-signal result where available.</p>
+    and share them; age-signal result where available; app check (Android): the game asks Google (Play Integrity
+    and Firebase App Check) for proof that it is the original version installed from the Play Store. To issue it,
+    Google processes technical information about the app and the device and the game's license on the Google Play
+    account. The game receives only the proof, which is sent with requests to our server to prevent fraud and
+    abuse.</p>
     <p><strong>What other players cannot see.</strong> Your e-mail is never sent to them. The internal
     account ID (UID) is sent along with ranking and Coliseum data, but the game does not show it. If you
     prefer not to be recognized, choose a summoner name that does not identify you.</p>
@@ -154,8 +163,8 @@
     legal obligations. No advertising, sale or sharing for marketing. Consent is requested where
     required by law.</p>
     <p><strong>Sharing and international transfer.</strong> Account, e-mail verification, password
-    reset, cloud save, ranking, Coliseum and photos use Google Firebase Authentication, Realtime Database and Cloud
-    Functions (project “chicks-518123”, us-central1, United States), Cloud Vision and Vertex AI, under Google's policies; data may be stored outside
+    reset, cloud save, ranking, Coliseum, photos and the app check use Google Firebase Authentication, Realtime Database and Cloud
+    Functions (project “chicks-518123”, us-central1, United States), Cloud Vision, Vertex AI, Play Integrity and App Check, under Google's policies; data may be stored outside
     Brazil. On iPhone the optional save uses iCloud (Apple). We may disclose data when required by
     law or to protect rights.</p>
     <p><strong>Retention and deletion.</strong> Account data is kept while the account exists. You
