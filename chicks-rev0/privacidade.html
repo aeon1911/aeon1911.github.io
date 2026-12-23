@@ -11,7 +11,7 @@
 <main>
   <p><a href="../">← AeonBR</a></p>
   <h1 style="font-size:28px;letter-spacing:2px">Política de privacidade</h1>
-  <p class="sub">CHICKS: Rev0 · AeonBR · atualizada em 21 de dezembro de 2026</p>
+  <p class="sub">CHICKS: Rev0 · AeonBR · atualizada em 23 de dezembro de 2026</p>
 
   <section>
     <h2>Resumo</h2>
@@ -30,7 +30,7 @@
       ID token). O e-mail é usado para entrar, verificar a conta, redefinir a senha e identificar o
       save.</li>
       <li><strong>Save na nuvem:</strong> o progresso do jogo (fase, nível, XP, ouro, minério,
-      heroínas, pets, asas, auras, checkpoints e contador de gravações) e o registro local de quais
+      heroínas, Artes, árvore de talentos, itens, pets, asas, auras, checkpoints e contador de gravações) e o registro local de quais
       compras foram entregues, em <code>/rev0_saves/&lt;uid&gt;</code> no Firebase Realtime Database.
       O save também fica em <code>rev0_profile.json</code> (e <code>.bak</code>) na pasta privada do
       app.</li>
@@ -49,20 +49,26 @@
       pede o consentimento exigido pela lei antes de iniciar o SDK e oferece a opção de rever a
       escolha. Sem consentimento para anúncios personalizados, eles não são personalizados. Veja
       <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>.</li>
+      <li><strong>Verificação do app:</strong> depois da verificação de idade, o jogo pede ao Google (Play
+      Integrity e Firebase App Check) um comprovante de que é a versão original instalada pela Play Store.
+      Para emitir esse comprovante, o Google processa informações técnicas do app e do aparelho e a licença
+      do jogo na conta do Google Play. O jogo recebe só o comprovante, que vai junto nos pedidos de conta e
+      de save na nuvem para prevenir fraude e abuso.</li>
       <li><strong>Outros dados técnicos:</strong> não usamos analytics, relatórios de falhas ou
       telemetria próprios. Eventuais registros técnicos ficam no aparelho e não são enviados por nós.</li>
     </ul>
 
     <h3>Para que e com qual base legal</h3>
     <p>Usamos os dados para executar o jogo e o contrato de uso (conta, save na nuvem, restauração de
-    progresso, entrega das compras e retirada de anúncios), para prevenir fraude e duplicidade de
-    compras (legítimo interesse), para cumprir obrigações legais e, quando você autoriza, para
+    progresso, entrega das compras e retirada de anúncios), para prevenir fraude, abuso e
+    duplicidade de compras (legítimo interesse), para cumprir obrigações legais e, quando você autoriza, para
     anúncios. A faixa etária é usada para adequar o conteúdo à idade e cumprir o ECA Digital. Não
     usamos seus dados para vender a terceiros.</p>
 
     <h3>Compartilhamento e transferência internacional</h3>
     <p>O jogo usa serviços do Google: Firebase Authentication e Realtime Database (conta e save),
-    Google Play (compras e faixa etária) e Google AdMob/UMP (anúncios). Esses dados podem ser
+    Play Integrity e App Check (verificação do app), Google Play (compras e faixa etária) e Google
+    AdMob/UMP (anúncios). Esses dados podem ser
     armazenados e processados fora do Brasil, conforme as políticas do Google. Veja
     <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> e
     <a href="https://policies.google.com/terms">policies.google.com/terms</a>. Podemos divulgar
@@ -106,7 +112,7 @@
 
   <section id="en" lang="en">
     <h2>Privacy policy</h2>
-    <p class="sub">CHICKS: Rev0 · AeonBR · updated December 21, 2026</p>
+    <p class="sub">CHICKS: Rev0 · AeonBR · updated December 23, 2026</p>
     <p><strong>Summary.</strong> CHICKS: Rev0 is an Android game for adults 18+. On Android the game
     creates a <strong>game account</strong> with e-mail and password (Firebase Authentication) to keep
     progress and the purchase record in the cloud (Firebase Realtime Database). On launch it reads the
@@ -115,19 +121,23 @@
     proprietary analytics and do not sell data.</p>
     <p><strong>Data.</strong> E-mail, password and UID for the account (the password is handled by
     Firebase and is not stored by the game; the device keeps the remembered e-mail, UID and session
-    tokens); the cloud save (stage, level, XP, gold, ore, heroines, pets, wings, auras, checkpoints
+    tokens); the cloud save (stage, level, XP, gold, ore, heroines, Arts, talent tree, items, pets, wings, auras, checkpoints
     and save counter) plus the record of delivered purchases under
     <code>/rev0_saves/&lt;uid&gt;</code> in Firebase Realtime Database, and the local save files; the
     age range/status from the Play Age Signals API, used only on the device to allow or deny access
     and not stored in our database; purchase confirmation and product ID from Google Play (never card
     or billing details); and, when ads are shown, device identifiers and advertising ID where
     permitted, IP address and approximate location, ad interactions and technical device information
-    processed by Google AdMob/UMP. No proprietary analytics, crash reports or telemetry.</p>
+    processed by Google AdMob/UMP; app check: after the age check, the game asks Google (Play Integrity and
+    Firebase App Check) for proof that it is the original version installed from the Play Store. To issue it,
+    Google processes technical information about the app and the device and the game's license on the Google
+    Play account. The game receives only the proof, which is sent with account and cloud save requests to
+    prevent fraud and abuse. No proprietary analytics, crash reports or telemetry.</p>
     <p><strong>Purposes and legal bases.</strong> Contract performance (account, cloud save, purchase
-    delivery, ad removal and age-appropriate access), fraud and duplicate-purchase prevention
+    delivery, ad removal and age-appropriate access), fraud, abuse and duplicate-purchase prevention
     (legitimate interest), legal obligations and ads with consent where required. We do not sell data.</p>
     <p><strong>Sharing and international transfer.</strong> Google services only: Firebase
-    Authentication/Realtime Database, Google Play and Google AdMob/UMP, under Google's policies; data
+    Authentication/Realtime Database, Play Integrity and App Check, Google Play and Google AdMob/UMP, under Google's policies; data
     may be processed outside Brazil. See
     <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. We may disclose data
     when required by law or to protect rights.</p>
