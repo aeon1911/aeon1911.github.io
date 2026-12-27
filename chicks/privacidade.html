@@ -42,7 +42,8 @@
       por um filtro automático e, se aprovada, fica visível para os outros jogadores que abrirem o seu
       time no ranking. Os metadados da imagem (como local e aparelho) são removidos.</li>
       <li><strong>Denúncias:</strong> quando você denuncia a foto de alguém, guardamos o motivo, a data e o
-      identificador da sua conta. O jogador denunciado não fica sabendo quem denunciou.</li>
+      identificador da sua conta. O jogador denunciado não fica sabendo quem denunciou. A foto denunciada
+      tem uma cópia guardada para análise e pode passar de novo pelo filtro automático.</li>
       <li><strong>Compras:</strong> o pagamento é processado pelo Google Play (ou App Store). Não
       recebemos nome, cartão ou outros dados de pagamento; guardamos apenas os IDs de pedido e
       produto necessários para entregar o item, não duplicar a entrega e atender obrigações legais.</li>
@@ -91,8 +92,10 @@
     <strong>?</strong> e em <strong>Sair do Coliseu</strong>: a sua equipe, o seu baralho e os seus pontos são
     apagados do servidor. Se você estiver sem internet, o jogo tenta de novo depois, até conseguir.
     Para tirar só a foto, toque nela no topo da tela e escolha
-    <strong>Deixar só neste aparelho</strong> ou <strong>Remover</strong>. Uma foto retirada por denúncias pode
-    ser mantida, fora do alcance dos jogadores, até a revisão ou até você removê-la. Se uma conta for banida, guardamos o registro do banimento e o número do
+    <strong>Deixar só neste aparelho</strong> ou <strong>Remover</strong>. Se a sua foto for denunciada, uma
+    cópia dela e as denúncias ficam guardadas por até 90 dias, fora do alcance dos jogadores, para análise e
+    para prevenir abuso, mesmo que você remova a foto ou exclua a conta. Casos de suspeita de crime são
+    guardados pelo tempo que a lei exigir. Se uma conta for banida, guardamos o registro do banimento e o número do
     pedido para prevenir fraude, e o progresso apagado por até 30 dias, para o caso de contestação.
     Os IDs de pedidos já entregues podem ser mantidos pelo prazo necessário à prevenção de
     fraude/duplicidade e ao cumprimento de obrigações legais. O histórico de compras e recibos
@@ -142,7 +145,8 @@
     before you enter); player photo, optional: it stays on your device unless you tap “Show to everyone”, in
     which case it is uploaded, checked by an automatic filter and, if approved, visible to players who open
     your team in the ranking (image metadata is removed); reports you make about photos (reason, date and
-    your account ID, not disclosed to the reported player); device install ID, app version and technical diagnostics if you choose to copy
+    your account ID, not disclosed to the reported player; a copy of the reported photo is kept for review and
+    may go through the automatic filter again); device install ID, app version and technical diagnostics if you choose to copy
     and share them; age-signal result where available; app check (Android): the game asks Google (Play Integrity
     and Firebase App Check) for proof that it is the original version installed from the Play Store. To issue it,
     Google processes technical information about the app and the device and the game's license on the Google Play
@@ -174,8 +178,10 @@
     entry, the Coliseum entry, the photo and local progress. To leave only the Coliseum, open it, tap <strong>?</strong>
     and then <strong>Leave the Coliseum</strong>: your team, deck and points are deleted from the server. If you are
     offline, the game keeps trying later until it succeeds. To remove only the photo, tap it at the top of the screen and choose
-    <strong>Keep only on this device</strong> or <strong>Remove</strong>. A photo taken down after reports may be kept,
-    out of players' reach, until it is reviewed or you remove it. If an account is banned, we keep the ban record and the order number to prevent fraud, and the deleted progress for up
+    <strong>Keep only on this device</strong> or <strong>Remove</strong>. If your photo is reported, a copy of
+    it and the reports are kept for up to 90 days, out of players' reach, for review and to prevent abuse, even if
+    you remove the photo or delete the account. Suspected crimes are kept for as long as the law requires. If an
+    account is banned, we keep the ban record and the order number to prevent fraud, and the deleted progress for up
     to 30 days in case you appeal. Order IDs already delivered may be kept as long as necessary for fraud/duplicate
     prevention and legal obligations; purchase history and receipts remain with Google Play/App Store.
     You can also request deletion without the app at
