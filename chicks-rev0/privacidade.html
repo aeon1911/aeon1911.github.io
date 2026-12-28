@@ -19,8 +19,8 @@
     cria uma <strong>conta do jogo</strong> com e-mail e senha (Firebase Authentication) para guardar
     o progresso e o registro das compras na nuvem (Firebase Realtime Database). Na abertura, ele
     consulta a faixa etária da conta Google Play (Play Age Signals). O jogo mostra anúncios do
-    Google AdMob, com consentimento da UMP quando exigido, e vende itens cosméticos e a retirada de
-    anúncios pelo Google Play. Não usamos analytics próprio nem vendemos dados.</p>
+    Google AdMob, com consentimento da UMP quando exigido, e vende heroínas, companheiros, asas,
+    auras e a retirada de anúncios pelo Google Play. Não usamos analytics próprio nem vendemos dados.</p>
 
     <h3>Dados que tratamos</h3>
     <ul>
@@ -40,8 +40,8 @@
       a faixa etária para o nosso banco. O Google Play trata o sinal conforme as políticas dele.</li>
       <li><strong>Compras:</strong> o pagamento é processado pelo Google Play. Não recebemos nome,
       endereço, cartão ou outros dados de pagamento. O jogo recebe a confirmação da compra e o
-      identificador do produto (por exemplo, um id de asa, a retirada de anúncios ou, quando
-      disponível, uma caixa de recompensa) e guarda no save o que foi desbloqueado. O histórico de
+      identificador do produto (por exemplo, uma heroína, um companheiro, uma asa, uma aura, a
+      retirada de anúncios ou, quando disponível, uma caixa de recompensa) e guarda no save o que foi desbloqueado. O histórico de
       compras e os recibos ficam com o Google.</li>
       <li><strong>Anúncios (Google AdMob e UMP):</strong> ao exibir anúncios, o SDK do AdMob pode
       coletar identificadores do dispositivo, identificador de publicidade quando permitido, endereço
@@ -117,8 +117,8 @@
     creates a <strong>game account</strong> with e-mail and password (Firebase Authentication) to keep
     progress and the purchase record in the cloud (Firebase Realtime Database). On launch it reads the
     age range of the Google Play account (Play Age Signals). The game shows Google AdMob ads, with UMP
-    consent where required, and sells cosmetic items and ad removal through Google Play. We use no
-    proprietary analytics and do not sell data.</p>
+    consent where required, and sells heroines, companions, wings, auras and ad removal through
+    Google Play. We use no proprietary analytics and do not sell data.</p>
     <p><strong>Data.</strong> E-mail, password and UID for the account (the password is handled by
     Firebase and is not stored by the game; the device keeps the remembered e-mail, UID and session
     tokens); the cloud save (stage, level, XP, gold, ore, heroines, Arts, talent tree, items, pets, wings, auras, checkpoints
