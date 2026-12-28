@@ -41,8 +41,11 @@
       <li><strong>Compras:</strong> o pagamento é processado pelo Google Play. Não recebemos nome,
       endereço, cartão ou outros dados de pagamento. O jogo recebe a confirmação da compra e o
       identificador do produto (por exemplo, uma heroína, um companheiro, uma asa, uma aura, a
-      retirada de anúncios ou, quando disponível, uma caixa de recompensa) e guarda no save o que foi desbloqueado. O histórico de
-      compras e os recibos ficam com o Google.</li>
+      retirada de anúncios ou, quando disponível, uma caixa de recompensa) e guarda no save o que foi
+      desbloqueado. O histórico de compras e os recibos ficam com o Google. Para confirmar as compras e
+      evitar fraude, nosso servidor guarda o número do pedido no Google Play, o produto e a data, ligados
+      à sua conta. Uma vez por dia, ele compara o save com essas compras e guarda um resumo dessa
+      verificação.</li>
       <li><strong>Anúncios (Google AdMob e UMP):</strong> ao exibir anúncios, o SDK do AdMob pode
       coletar identificadores do dispositivo, identificador de publicidade quando permitido, endereço
       IP e localização aproximada, interações com anúncios e informações técnicas do aparelho. A UMP
@@ -126,7 +129,9 @@
     <code>/rev0_saves/&lt;uid&gt;</code> in Firebase Realtime Database, and the local save files; the
     age range/status from the Play Age Signals API, used only on the device to allow or deny access
     and not stored in our database; purchase confirmation and product ID from Google Play (never card
-    or billing details); and, when ads are shown, device identifiers and advertising ID where
+    or billing details): to confirm purchases and prevent fraud, our server keeps the Google Play order
+    number, the product and the date, linked to your account, and once a day it compares the save with
+    those purchases and keeps a summary of that check; and, when ads are shown, device identifiers and advertising ID where
     permitted, IP address and approximate location, ad interactions and technical device information
     processed by Google AdMob/UMP; app check: after the age check, the game asks Google (Play Integrity and
     Firebase App Check) for proof that it is the original version installed from the Play Store. To issue it,
